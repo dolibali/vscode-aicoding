@@ -1,0 +1,544 @@
+{
+  "name": "zhanlu",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "publisher": "ecloud",
+  "version": "2.6.3000",
+  "icon": "assets/icons/icon.png",
+  "galleryBanner": {
+    "color": "#617A91",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.84.0",
+    "node": "20.19.2"
+  },
+  "author": {
+    "name": "ecloud"
+  },
+  "repository": {
+    "type": "url",
+    "url": "https://ecloud.10086.cn/portal"
+  },
+  "bugs": {
+    "url": "https://docs.qq.com/sheet/DRmpzbHpSdkhLanVn?no_promotion=1&tab=BB08J2"
+  },
+  "homepage": "https://ecloud.10086.cn/op-help-center/doc/article/78884",
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages",
+    "Education",
+    "Snippets",
+    "Testing"
+  ],
+  "keywords": [
+    "ai",
+    "chat",
+    "mcp",
+    "dev",
+    "agent",
+    "ai coding",
+    "AI编程",
+    "ecloud",
+    "移动云",
+    "autocoding",
+    "autocomplete",
+    "chatgpt",
+    "code generation",
+    "codegen",
+    "inline completion",
+    "typescript",
+    "javascript",
+    "python",
+    "go",
+    "c#",
+    "湛卢"
+  ],
+  "activationEvents": [
+    "onLanguage",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "icons": {
+      "zhanlu-icon": {
+        "description": "zhanlu-icon",
+        "default": {
+          "fontPath": "./assets/icons/fonteditor.woff",
+          "fontCharacter": "\\e000"
+        }
+      }
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "zhanlu-ActivityBar",
+          "title": "%views.activitybar.title%",
+          "icon": "assets/icons/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "zhanlu-ActivityBar": [
+        {
+          "type": "webview",
+          "id": "zhanlu.SidebarProvider",
+          "name": "%views.sidebar.name%",
+          "icon": "assets/icons/icon.svg"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "zhanlu.inlineSugges.trigger",
+        "key": "Ctrl+K",
+        "mac": "cmd+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "zhanlu.accept_inlineSuggestion_line",
+        "key": "Ctrl+Down",
+        "mac": "cmd+down",
+        "when": "inlineSuggestionVisible"
+      },
+      {
+        "command": "zhanlu.SidebarProvider.focus",
+        "key": "alt alt",
+        "mac": "alt alt",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "zhanlu.toggleAutoApprove",
+        "key": "cmd+alt+a",
+        "mac": "cmd+alt+a",
+        "win": "ctrl+alt+a",
+        "linux": "ctrl+alt+a"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zhanlu.plusButtonClicked",
+        "title": "%command.newTask.title%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "zhanlu.historyButtonClicked",
+        "title": "%command.history.title%",
+        "icon": "$(history)"
+      },
+      {
+        "command": "zhanlu.marketplaceButtonClicked",
+        "title": "%command.marketplace.title%",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "zhanlu.remoteAgentButtonClicked",
+        "title": "%command.remoteAgent.title%",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "zhanlu.popoutButtonClicked",
+        "title": "%command.openInEditor.title%",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "zhanlu.settingsButtonClicked",
+        "title": "%command.settings.title%",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zhanlu.helpButtonClicked",
+        "title": "%command.documentation.title%",
+        "icon": "$(question)"
+      },
+      {
+        "command": "zhanlu.accountButtonClicked",
+        "title": "%command.account.title%",
+        "icon": "$(account)"
+      },
+      {
+        "command": "zhanlu.openInNewTab",
+        "title": "%command.openInNewTab.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.explain",
+        "title": "%command.explain.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.optimize",
+        "title": "%command.optimize.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.newTask",
+        "title": "%command.newTask.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.terminalAddToContext",
+        "title": "%command.terminal.addToContext.title%",
+        "category": "Terminal"
+      },
+      {
+        "command": "zhanlu.terminalFixCommand",
+        "title": "%command.terminal.fixCommand.title%",
+        "category": "Terminal"
+      },
+      {
+        "command": "zhanlu.terminalExplainCommand",
+        "title": "%command.terminal.explainCommand.title%",
+        "category": "Terminal"
+      },
+      {
+        "command": "zhanlu.terminalFixCommandInCurrentTask",
+        "title": "%command.terminal.fixCommandInCurrentTask.title%",
+        "category": "Terminal"
+      },
+      {
+        "command": "zhanlu.terminalExplainCommandInCurrentTask",
+        "title": "%command.terminal.explainCommandInCurrentTask.title%",
+        "category": "Terminal"
+      },
+      {
+        "command": "zhanlu.setCustomStoragePath",
+        "title": "%command.setCustomStoragePath.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.importSettings",
+        "title": "%command.importSettings.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.focusInput",
+        "title": "%command.focusInput.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.acceptInput",
+        "title": "%command.acceptInput.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.toggleAutoApprove",
+        "title": "%command.toggleAutoApprove.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.unittest",
+        "title": "%command.unittest.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.comment",
+        "title": "%command.comment.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.fix",
+        "title": "%command.fix.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.SidebarProvider.focus",
+        "title": "%command.focusSidebar.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.SidebarProvider.removeView",
+        "title": "%command.removeSidebarView.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.SidebarProvider.resetViewLocation",
+        "title": "%command.resetSidebarViewLocation.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.SidebarProvider.toggleVisibility",
+        "title": "%command.toggleSidebarVisibility.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.inlineSugges.trigger",
+        "title": "%command.inlineSuggestionTrigger.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.accept_inlineSuggestion_line",
+        "title": "%command.acceptInlineSuggestionLine.title%",
+        "category": "%configuration.title%"
+      },
+      {
+        "command": "zhanlu.storeAsl",
+        "title": "%command.manualLogin.title%",
+        "category": "%configuration.title%"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "zhanlu.contextMenu",
+          "group": "1"
+        }
+      ],
+      "zhanlu.contextMenu": [
+        {
+          "command": "zhanlu.explain",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "zhanlu.unittest",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "zhanlu.comment",
+          "group": "1_actions@3"
+        },
+        {
+          "command": "zhanlu.optimize",
+          "group": "1_actions@4"
+        }
+      ],
+      "terminal/context": [
+        {
+          "submenu": "zhanlu.terminalMenu",
+          "group": "2"
+        }
+      ],
+      "zhanlu.terminalMenu": [
+        {
+          "command": "zhanlu.terminalAddToContext",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "zhanlu.terminalFixCommand",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "zhanlu.terminalExplainCommand",
+          "group": "1_actions@3"
+        },
+        {
+          "command": "zhanlu.terminalFixCommandInCurrentTask",
+          "group": "1_actions@4"
+        },
+        {
+          "command": "zhanlu.terminalExplainCommandInCurrentTask",
+          "group": "1_actions@5"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "zhanlu.plusButtonClicked",
+          "group": "navigation@1",
+          "when": "view == zhanlu.SidebarProvider"
+        },
+        {
+          "command": "zhanlu.marketplaceButtonClicked",
+          "group": "navigation@2",
+          "when": "view == zhanlu.SidebarProvider && zhanlu.developerMode"
+        },
+        {
+          "command": "zhanlu.remoteAgentButtonClicked",
+          "group": "navigation@3",
+          "when": "view == zhanlu.SidebarProvider && zhanlu.remoteAgentEnabled"
+        },
+        {
+          "command": "zhanlu.historyButtonClicked",
+          "group": "navigation@4",
+          "when": "view == zhanlu.SidebarProvider"
+        },
+        {
+          "command": "zhanlu.popoutButtonClicked",
+          "group": "navigation@5",
+          "when": "view == zhanlu.SidebarProvider && zhanlu.developerMode"
+        },
+        {
+          "command": "zhanlu.settingsButtonClicked",
+          "group": "navigation@6",
+          "when": "view == zhanlu.SidebarProvider"
+        },
+        {
+          "command": "zhanlu.accountButtonClicked",
+          "group": "navigation@7",
+          "when": "view == zhanlu.SidebarProvider"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "zhanlu.plusButtonClicked",
+          "group": "navigation@1",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider"
+        },
+        {
+          "command": "zhanlu.marketplaceButtonClicked",
+          "group": "navigation@2",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider && zhanlu.developerMode"
+        },
+        {
+          "command": "zhanlu.remoteAgentButtonClicked",
+          "group": "navigation@3",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider && zhanlu.remoteAgentEnabled"
+        },
+        {
+          "command": "zhanlu.popoutButtonClicked",
+          "group": "navigation@4",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider && zhanlu.developerMode"
+        },
+        {
+          "command": "zhanlu.historyButtonClicked",
+          "group": "navigation@5",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider"
+        },
+        {
+          "command": "zhanlu.settingsButtonClicked",
+          "group": "navigation@6",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider"
+        },
+        {
+          "command": "zhanlu.accountButtonClicked",
+          "group": "navigation@7",
+          "when": "activeWebviewPanelId == zhanlu.TabPanelProvider"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "zhanlu.contextMenu",
+        "label": "%views.contextMenu.label%"
+      },
+      {
+        "id": "zhanlu.terminalMenu",
+        "label": "%views.terminalMenu.label%"
+      }
+    ],
+    "configuration": {
+      "title": "%configuration.title%",
+      "properties": {
+        "zhanlu.allowedCommands": {
+          "order": 0,
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "*"
+          ],
+          "description": "%commands.allowedCommands.description%"
+        },
+        "zhanlu.deniedCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "rm -rf",
+            "dd",
+            "delete",
+            "del",
+            "rmdir"
+          ],
+          "description": "%commands.deniedCommands.description%"
+        },
+        "zhanlu.commandExecutionTimeout": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 600,
+          "description": "%commands.commandExecutionTimeout.description%"
+        },
+        "zhanlu.commandTimeoutAllowlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "%commands.commandTimeoutAllowlist.description%"
+        },
+        "zhanlu.preventCompletionWithOpenTodos": {
+          "type": "boolean",
+          "default": false,
+          "description": "%commands.preventCompletionWithOpenTodos.description%"
+        },
+        "zhanlu.customStoragePath": {
+          "order": 2,
+          "type": "string",
+          "default": "",
+          "description": "%settings.customStoragePath.description%"
+        },
+        "zhanlu.dmt.maxTokens": {
+          "order": 9,
+          "type": "number",
+          "default": 4096,
+          "description": "%settings.dmt.maxTokens.description%",
+          "exclusiveMinimum": 0
+        },
+        "zhanlu.serverBaseUrl": {
+          "order": 10,
+          "type": "string",
+          "default": "https://api-wuxi-1.cmecloud.cn:8443",
+          "description": "%settings.serverBaseUrl.description%"
+        },
+        "zhanlu.rdCloudBaseUrl": {
+          "order": 11,
+          "type": "string",
+          "default": "http://rdcloud.4c.hq.cmcc",
+          "description": "%settings.rdCloudBaseUrl.description%"
+        },
+        "zhanlu.autoImportSettingsPath": {
+          "order": 12,
+          "type": "string",
+          "default": "/remote/.vscode/User/globalStorage/ecloud.zhanlu/settings/zhanlu-settings.json",
+          "description": "%settings.autoImportSettingsPath.description%"
+        },
+        "zhanlu.maximumIndexedFilesForFileSearch": {
+          "type": "number",
+          "default": 10000,
+          "minimum": 5000,
+          "maximum": 500000,
+          "description": "%settings.maximumIndexedFilesForFileSearch.description%"
+        },
+        "zhanlu.useAgentRules": {
+          "type": "boolean",
+          "default": true,
+          "description": "%settings.useAgentRules.description%"
+        },
+        "zhanlu.apiRequestTimeout": {
+          "type": "number",
+          "default": 600,
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "%settings.apiRequestTimeout.description%"
+        },
+        "zhanlu.ssoCodeCenterApiPath": {
+          "order": 12,
+          "type": "string",
+          "default": "/cmdevops-aiplus-agent-gateway/api/acepilot/zhanlu/checkoutCode",
+          "description": "%settings.ssoCodeCenterApiPath.description%"
+        },
+        "zhanlu.newTaskRequireTodos": {
+          "type": "boolean",
+          "default": false,
+          "description": "%settings.newTaskRequireTodos.description%"
+        },
+        "zhanlu.codeIndex.embeddingBatchSize": {
+          "type": "number",
+          "default": 60,
+          "minimum": 1,
+          "maximum": 200,
+          "description": "%settings.codeIndex.embeddingBatchSize.description%"
+        },
+        "zhanlu.debug": {
+          "type": "boolean",
+          "default": false,
+          "description": "%settings.debug.description%"
+        }
+      }
+    }
+  },
+  "isBuiltin": true
+}
